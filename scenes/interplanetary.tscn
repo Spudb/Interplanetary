@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dafntxx1cuvag"]
 
 [ext_resource type="Shader" uid="uid://cx1hproepl7cw" path="res://Space.gdshader" id="1_oowv0"]
+[ext_resource type="PackedScene" uid="uid://cd0yfh4xucgt6" path="res://scenes/Player.tscn" id="2_mksqb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3cun7"]
 shader = ExtResource("1_oowv0")
@@ -22,3 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Player" parent="." unique_id=855953626 instance=ExtResource("2_mksqb")]
+position = Vector2(601, 536)
+scale = Vector2(3, 3)
