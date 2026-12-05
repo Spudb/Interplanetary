@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cd0yfh4xucgt6"]
+
+[ext_resource type="Texture2D" uid="uid://b8tpiaxh3ije0" path="res://assets/Ship/Main Ship - Base - Full health.png" id="1_p0vlq"]
+
+[node name="Player" type="CharacterBody2D" unique_id=855953626]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1729235379]
+polygon = PackedVector2Array(0, -13, 1, -13, 1, -12, 2, -12, 2, -11, 3, -11, 3, -9, 4, -9, 4, -7, 5, -7, 5, -4, 6, -4, 6, -3, 7, -3, 7, -2, 8, -2, 8, -1, 9, -1, 9, 0, 10, 0, 10, 1, 11, 1, 11, 2, 12, 2, 12, 3, 13, 3, 13, 4, 14, 4, 14, 5, 15, 5, 15, 11, 13, 11, 13, 10, 11, 10, 11, 9, 9, 9, 9, 8, 7, 8, 7, 7, 3, 7, 3, 13, 1, 13, 1, 12, -1, 12, -1, 13, -3, 13, -3, 7, -7, 7, -7, 8, -9, 8, -9, 9, -11, 9, -11, 10, -13, 10, -13, 11, -15, 11, -15, 5, -14, 5, -14, 4, -13, 4, -13, 3, -12, 3, -12, 2, -11, 2, -11, 1, -10, 1, -10, 0, -9, 0, -9, -1, -8, -1, -8, -2, -7, -2, -7, -3, -6, -3, -6, -4, -5, -4, -5, -7, -4, -7, -4, -9, -3, -9, -3, -11, -2, -11, -2, -12, -1, -12, -1, -13)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=157625210]
+texture_filter = 1
+texture = ExtResource("1_p0vlq")

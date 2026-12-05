@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dafntxx1cuvag"]
+
+[ext_resource type="Shader" uid="uid://cx1hproepl7cw" path="res://Space.gdshader" id="1_oowv0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3cun7"]
+shader = ExtResource("1_oowv0")
+shader_parameter/grid_size = 24.0
+shader_parameter/twinkle_speed = 2.5
+shader_parameter/shine_sharpness = 8.0
+shader_parameter/time_dilation = 1.0
+shader_parameter/parallax_factor = 0.05
+shader_parameter/camera_offset = Vector2(0, 0)
+shader_parameter/color_top = Vector3(0.1, 0.015, 0.04)
+shader_parameter/color_bottom = Vector3(0.03, 0.01, 0.05)
+
+[node name="Interplanetary" type="Node" unique_id=248296956]
+
+[node name="SpaceStars" type="ColorRect" parent="." unique_id=1277280333]
+material = SubResource("ShaderMaterial_3cun7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
