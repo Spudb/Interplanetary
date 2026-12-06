@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b7mpmyc7iu8ee"]
+
+[ext_resource type="Texture2D" uid="uid://b8dm2e7kt4bkt" path="res://assets/space_thingy3.png" id="1_h8dfm"]
+[ext_resource type="Script" uid="uid://dwuhu36r5a3p" path="res://scripts/space_thingy_3.gd" id="1_x43tl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3cun7"]
+radius = 7.0
+height = 14.0
+
+[node name="space_thingy3" type="Area2D" unique_id=1912191604]
+texture_filter = 1
+scale = Vector2(5, 5)
+collision_layer = 4
+script = ExtResource("1_x43tl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=330783734]
+texture_filter = 1
+texture = ExtResource("1_h8dfm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=34452052]
+shape = SubResource("CapsuleShape2D_3cun7")
+
+[connection signal="area_shape_entered" from="." to="." method="_on_area_shape_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

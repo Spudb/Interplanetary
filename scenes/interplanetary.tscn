@@ -2,6 +2,9 @@
 
 [ext_resource type="Shader" uid="uid://cx1hproepl7cw" path="res://Space.gdshader" id="1_oowv0"]
 [ext_resource type="PackedScene" uid="uid://cd0yfh4xucgt6" path="res://scenes/Player.tscn" id="2_mksqb"]
+[ext_resource type="PackedScene" uid="uid://bk1hj7lab2pa6" path="res://scenes/space_thingy.tscn" id="3_q1ajm"]
+[ext_resource type="PackedScene" uid="uid://bixfytfs6d0ko" path="res://scenes/space_thingy_2.tscn" id="4_ynvda"]
+[ext_resource type="PackedScene" uid="uid://b7mpmyc7iu8ee" path="res://scenes/space_thingy_3.tscn" id="5_63fxi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3cun7"]
 shader = ExtResource("1_oowv0")
@@ -25,5 +28,14 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Player" parent="." unique_id=855953626 instance=ExtResource("2_mksqb")]
-position = Vector2(601, 536)
+position = Vector2(575, 555)
 scale = Vector2(3, 3)
+
+[node name="space_thingy" parent="." unique_id=1374064310 instance=ExtResource("3_q1ajm")]
+position = Vector2(176, 192)
+
+[node name="space_thingy2" parent="." unique_id=1163124826 instance=ExtResource("4_ynvda")]
+position = Vector2(407, 191)
+
+[node name="space_thingy3" parent="." unique_id=1912191604 instance=ExtResource("5_63fxi")]
+position = Vector2(672, 192)
