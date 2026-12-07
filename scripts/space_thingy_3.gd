@@ -1,12 +1,18 @@
 extends Area2D
 
 var health = 3
+var velocity = Vector2.ZERO
+var spin_speed = 0
+
+func _physics_process(delta: float) -> void:
+	position += velocity * delta
+	rotation += spin_speed * delta
 
 func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
 	health -= 1
 	if health == 0:
 		queue_free()
 
-
 func _on_body_entered(body: Node2D) -> void:
-	queue_free()
+	if body is CharacterBody2D:
+		queue_free()

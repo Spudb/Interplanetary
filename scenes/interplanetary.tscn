@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bk1hj7lab2pa6" path="res://scenes/space_thingy.tscn" id="3_q1ajm"]
 [ext_resource type="PackedScene" uid="uid://bixfytfs6d0ko" path="res://scenes/space_thingy_2.tscn" id="4_ynvda"]
 [ext_resource type="PackedScene" uid="uid://b7mpmyc7iu8ee" path="res://scenes/space_thingy_3.tscn" id="5_63fxi"]
+[ext_resource type="Script" uid="uid://b60fsj832khge" path="res://scripts/spawner.gd" id="6_ynvda"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3cun7"]
 shader = ExtResource("1_oowv0")
@@ -31,11 +32,15 @@ grow_vertical = 2
 position = Vector2(575, 555)
 scale = Vector2(3, 3)
 
-[node name="space_thingy" parent="." unique_id=1374064310 instance=ExtResource("3_q1ajm")]
-position = Vector2(176, 192)
+[node name="Spawner" type="Node" parent="." unique_id=1929894553 node_paths=PackedStringArray("player")]
+script = ExtResource("6_ynvda")
+scenes = Array[PackedScene]([ExtResource("3_q1ajm"), ExtResource("4_ynvda"), ExtResource("5_63fxi")])
+player = NodePath("../Player")
+max_speed = 200
+max_spin = 3
+min_player_distance = 200
 
-[node name="space_thingy2" parent="." unique_id=1163124826 instance=ExtResource("4_ynvda")]
-position = Vector2(407, 191)
+[node name="Timer" type="Timer" parent="Spawner" unique_id=2010817611]
+autostart = true
 
-[node name="space_thingy3" parent="." unique_id=1912191604 instance=ExtResource("5_63fxi")]
-position = Vector2(672, 192)
+[connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_spawn_timer_timeout"]
