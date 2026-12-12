@@ -10,7 +10,16 @@ extends Node
 
 @onready var spawn_timer: Timer = $Timer
 
+var is_on = false
+
 func _ready() -> void:
+	pass
+
+func _physics_process(delta: float) -> void:
+	if is_on == true:
+		start_spawning()
+
+func start_spawning():
 	if spawn_timer and spawn_timer.wait_time <= 0:
 		spawn_timer.wait_time = randf_range(0.8, 1.8)
 		spawn_timer.start()

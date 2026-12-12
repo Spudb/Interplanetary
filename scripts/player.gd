@@ -4,6 +4,9 @@ const bullet = preload("uid://4vhwhort0pir")
 
 const SPEED = 600.0
 var can_shoot = true
+var health = 100
+@onready var health_progress_bar: ProgressBar = $"../GUI/ProgressBar"
+@onready var health_label: Label = $"../GUI/Label"
 
 func _physics_process(delta: float) -> void:
 	#Movement
@@ -13,6 +16,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, 100)
 		velocity.y = move_toward(velocity.y, 0, 100)
+	
+	#Health
+	health_progress_bar.value = health
+	health_label.text = str(health) + "/100"
 
 	move_and_slide()
 	
@@ -28,3 +35,6 @@ func shoot():
 	b.global_position = $Marker2D.global_position
 	get_parent().add_child(b)
 	b.rotation = $".".global_rotation
+
+func damage():
+	health -= 25

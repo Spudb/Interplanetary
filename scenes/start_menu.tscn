@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://6wvm17j5wbi3"]
+
+[ext_resource type="Script" uid="uid://b5uun4vvfij0m" path="res://scripts/start_menu.gd" id="1_fcv5n"]
+[ext_resource type="Shader" uid="uid://cx1hproepl7cw" path="res://Space.gdshader" id="1_ouf4f"]
+[ext_resource type="PackedScene" uid="uid://dafntxx1cuvag" path="res://scenes/interplanetary.tscn" id="2_4v6gu"]
+[ext_resource type="Texture2D" uid="uid://ke623ioj0xvy" path="res://assets/NewGame.png" id="2_h61rw"]
+[ext_resource type="Texture2D" uid="uid://ceec4s4qdmcat" path="res://assets/Options.png" id="3_fcv5n"]
+[ext_resource type="Texture2D" uid="uid://b5fmfef1dl0yl" path="res://assets/InterPlanetary.png" id="4_4v6gu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_thu50"]
+shader = ExtResource("1_ouf4f")
+shader_parameter/grid_size = 24.0
+shader_parameter/twinkle_speed = 2.5
+shader_parameter/shine_sharpness = 8.0
+shader_parameter/time_dilation = 1.0
+shader_parameter/parallax_factor = 0.05
+shader_parameter/camera_offset = Vector2(0, 0)
+shader_parameter/color_top = Vector3(0.043, 0.051, 0.09)
+shader_parameter/color_bottom = Vector3(0.192, 0.106, 0.259)
+
+[node name="Start_Menu" type="Node" unique_id=1389089883]
+script = ExtResource("1_fcv5n")
+game_scene = ExtResource("2_4v6gu")
+
+[node name="SpaceStars" type="ColorRect" parent="." unique_id=749536108]
+material = SubResource("ShaderMaterial_thu50")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SpaceStars" unique_id=334791509]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -508.0
+offset_top = 244.0
+offset_right = -230.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewGame" type="TextureButton" parent="SpaceStars/VBoxContainer" unique_id=553826710]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("2_h61rw")
+texture_pressed = ExtResource("2_h61rw")
+texture_hover = ExtResource("2_h61rw")
+stretch_mode = 6
+
+[node name="Options" type="TextureButton" parent="SpaceStars/VBoxContainer" unique_id=813480221]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("3_fcv5n")
+texture_pressed = ExtResource("3_fcv5n")
+texture_hover = ExtResource("3_fcv5n")
+stretch_mode = 6
+
+[node name="InterPlanetary logo" type="TextureRect" parent="SpaceStars" unique_id=799492049]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -159.0
+offset_right = 159.0
+offset_bottom = 318.0
+grow_horizontal = 2
+texture = ExtResource("4_4v6gu")
+
+[connection signal="pressed" from="SpaceStars/VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="SpaceStars/VBoxContainer/Options" to="." method="_on_options_pressed"]

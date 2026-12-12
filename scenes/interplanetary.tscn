@@ -18,6 +18,9 @@ shader_parameter/camera_offset = Vector2(0, 0)
 shader_parameter/color_top = Vector3(0.1, 0.015, 0.04)
 shader_parameter/color_bottom = Vector3(0.03, 0.01, 0.05)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3cun7"]
+bg_color = Color(0.78519505, 0, 0.13394925, 1)
+
 [node name="Interplanetary" type="Node" unique_id=248296956]
 
 [node name="SpaceStars" type="ColorRect" parent="." unique_id=1277280333]
@@ -41,6 +44,24 @@ max_spin = 3
 min_player_distance = 200
 
 [node name="Timer" type="Timer" parent="Spawner" unique_id=2010817611]
-autostart = true
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=226717714]
+
+[node name="ProgressBar" type="ProgressBar" parent="GUI" unique_id=2112337637]
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 239.0
+offset_bottom = 28.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_3cun7")
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="GUI" unique_id=2122173894]
+texture_filter = 1
+offset_left = 90.0
+offset_top = 29.0
+offset_right = 152.0
+offset_bottom = 52.0
+text = "100/100"
 
 [connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_spawn_timer_timeout"]
