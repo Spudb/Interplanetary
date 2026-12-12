@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://dafntxx1cuvag"]
 
 [ext_resource type="Shader" uid="uid://cx1hproepl7cw" path="res://Space.gdshader" id="1_oowv0"]
+[ext_resource type="Script" uid="uid://b1jryw4rnh61x" path="res://scripts/interplanetary.gd" id="1_yp1ci"]
 [ext_resource type="PackedScene" uid="uid://cd0yfh4xucgt6" path="res://scenes/Player.tscn" id="2_mksqb"]
 [ext_resource type="PackedScene" uid="uid://bk1hj7lab2pa6" path="res://scenes/space_thingy.tscn" id="3_q1ajm"]
 [ext_resource type="PackedScene" uid="uid://bixfytfs6d0ko" path="res://scenes/space_thingy_2.tscn" id="4_ynvda"]
 [ext_resource type="PackedScene" uid="uid://b7mpmyc7iu8ee" path="res://scenes/space_thingy_3.tscn" id="5_63fxi"]
 [ext_resource type="Script" uid="uid://b60fsj832khge" path="res://scripts/spawner.gd" id="6_ynvda"]
+[ext_resource type="Texture2D" uid="uid://cbs7m3betbq1" path="res://assets/Matthew.png" id="7_63fxi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3cun7"]
 shader = ExtResource("1_oowv0")
@@ -22,6 +24,7 @@ shader_parameter/color_bottom = Vector3(0.03, 0.01, 0.05)
 bg_color = Color(0.78519505, 0, 0.13394925, 1)
 
 [node name="Interplanetary" type="Node" unique_id=248296956]
+script = ExtResource("1_yp1ci")
 
 [node name="SpaceStars" type="ColorRect" parent="." unique_id=1277280333]
 material = SubResource("ShaderMaterial_3cun7")
@@ -64,4 +67,35 @@ offset_right = 152.0
 offset_bottom = 52.0
 text = "100/100"
 
+[node name="Dialogue" type="CanvasLayer" parent="." unique_id=1079013140]
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="Dialogue" unique_id=2030731543]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -574.0
+offset_top = -279.0
+offset_right = 574.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Dialogue/PanelContainer" unique_id=690766045]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Dialogue/PanelContainer/HBoxContainer" unique_id=183399760]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("7_63fxi")
+
+[node name="Label" type="Label" parent="Dialogue/PanelContainer/HBoxContainer" unique_id=1117741632]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Hi, I'm Matthew. Now you have to get out of Earth to do your job and save us.
+Destroy 30 space debris to be able to get out of Earth. Good luck!"
+
 [connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_spawn_timer_timeout"]
+[connection signal="gui_input" from="Dialogue/PanelContainer" to="." method="_on_panel_container_gui_input"]

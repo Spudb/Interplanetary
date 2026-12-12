@@ -16,13 +16,11 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	if is_on == true:
-		start_spawning()
+	pass
 
 func start_spawning():
-	if spawn_timer and spawn_timer.wait_time <= 0:
-		spawn_timer.wait_time = randf_range(0.8, 1.8)
-		spawn_timer.start()
+	spawn_timer.wait_time = randf_range(0.8, 1.8)
+	spawn_timer.start()
 
 func _on_spawn_timer_timeout():
 	spawn_thingies()
