@@ -23,6 +23,19 @@ shader_parameter/color_bottom = Vector3(0.03, 0.01, 0.05)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3cun7"]
 bg_color = Color(0.78519505, 0, 0.13394925, 1)
 
+[sub_resource type="Gradient" id="Gradient_yp1ci"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kkyg7"]
+gradient = SubResource("Gradient_yp1ci")
+fill_from = Vector2(1, 0.0052083335)
+fill_to = Vector2(1, 0.0052083335)
+
+[sub_resource type="Gradient" id="Gradient_kkq01"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3cun7"]
+gradient = SubResource("Gradient_kkq01")
+fill_from = Vector2(1, 0)
+
 [node name="Interplanetary" type="Node" unique_id=248296956]
 script = ExtResource("1_yp1ci")
 
@@ -42,7 +55,8 @@ scale = Vector2(3, 3)
 script = ExtResource("6_ynvda")
 scenes = Array[PackedScene]([ExtResource("3_q1ajm"), ExtResource("4_ynvda"), ExtResource("5_63fxi")])
 player = NodePath("../Player")
-max_speed = 200
+min_speed = 110
+max_speed = 250
 max_spin = 3
 min_player_distance = 200
 
@@ -66,6 +80,17 @@ offset_top = 29.0
 offset_right = 152.0
 offset_bottom = 52.0
 text = "100/100"
+
+[node name="score" type="Label" parent="GUI" unique_id=1666396303]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -61.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 36
+text = "Score: 0"
 
 [node name="Dialogue" type="CanvasLayer" parent="." unique_id=1079013140]
 visible = false
@@ -97,5 +122,65 @@ theme_override_font_sizes/font_size = 17
 text = "Hi, I'm Matthew. Now you have to get out of Earth to do your job and save us.
 Destroy 30 space debris to be able to get out of Earth. Good luck!"
 
+[node name="winlose" type="CanvasLayer" parent="." unique_id=337642962]
+
+[node name="win" type="TextureRect" parent="winlose" unique_id=1032023722]
+visible = false
+self_modulate = Color(0.03137255, 0.03137255, 0.03137255, 0.34901962)
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_kkyg7")
+
+[node name="win_lable" type="Label" parent="winlose/win" unique_id=1596128049]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(2.9841065e-06, 0.9973853, 0.17556575, 1)
+theme_override_font_sizes/font_size = 57
+text = "YOU WON!"
+
+[node name="lose" type="TextureRect" parent="winlose" unique_id=1592091508]
+visible = false
+self_modulate = Color(0.44313726, 0.44313726, 0.44313726, 0.38039216)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_3cun7")
+
+[node name="lose_lable" type="Label" parent="winlose/lose" unique_id=1468769639]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9843137, 0, 0, 1)
+theme_override_font_sizes/font_size = 57
+text = "YOU LOST!"
+
+[connection signal="thingy_destroyed" from="Player" to="Player" method="_on_thingy_destroyed"]
 [connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_spawn_timer_timeout"]
 [connection signal="gui_input" from="Dialogue/PanelContainer" to="." method="_on_panel_container_gui_input"]

@@ -45,6 +45,7 @@ func spawn_thingies():
 	var spawn_postition = _pick_spawn_position()
 	
 	get_parent().add_child(instance)
+	instance.player = player
 	instance.global_position = spawn_postition
 	
 	var dir = (player.global_position - instance.global_position).normalized()
